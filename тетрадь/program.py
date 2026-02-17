@@ -44,3 +44,13 @@ def b(n):
 n = 8
 result = b(n)
 print(result)
+
+# Задание 4
+def euclidean(y, z):
+    sum_squared = sum((yi - zi) ** 2 for yi, zi in zip(y, z))
+    return math.sqrt(sum_squared)
+
+y_vector = [1, 0.5, 1]
+z_vector = [0.5, 2, 1]
+result_euclidean = euclidean(y_vector, z_vector)
+print(result_euclidean)
