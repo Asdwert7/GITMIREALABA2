@@ -1,4 +1,6 @@
 import math
+import matplotlib.pyplot as plt
+import tkinter as tk
 
 # Задание 1 
 def f(b, n, a):
@@ -120,4 +122,68 @@ visualize(distance_metrics, y_vector, z_vector, move=0.01)
 
 print("move = 1.5:")
 visualize(distance_metrics, y_vector, z_vector, move=1.5)
+
+# Задание 10
+
+def levenshtein(a, b, i, j):
+    if i == 0 or j == 0:
+        return max(i, j)
+    if a[i - 1] == b[j - 1]:
+        return levenshtein(a, b, i - 1, j - 1)
+    return 1 + min(
+        levenshtein(a, b, i, j - 1),
+        levenshtein(a, b, i - 1, j),
+        levenshtein(a, b, i - 1, j - 1)
+    )
+
+def calculate_distance(str1, str2):
+    return levenshtein(str1, str2, len(str1), len(str2))
+
+string_pairs = [
+    "Hello, world!", "Goodbye, world!",
+    "Hello, world!", "Bye, world!",
+    "I love Python", "I like Python",
+    "(100101)", "(100011)"
+]
+
+# Разбиваем список на пары
+for i in range(0, len(string_pairs), 2):
+    s1 = string_pairs[i]
+    s2 = string_pairs[i + 1]
+    distance = calculate_distance(s1, s2)
+    print(f"Расстояние между '{s1}' и '{s2}': {distance}")
+
+print("\n" + "="*50 + "\n")
+
+# Задания 11-12
+
+# Быстрое умножение (алгоритм русского крестьянского умножения)
+def fast_mul(x, y):
+    res = 0
+    while x > 0:
+        if x % 2 != 0:
+            res += y
+        x //= 2
+        y *= 2
+    return res
+
+print(f"fast_mul(41, 18) = {fast_mul(41, 18)}")
+print(f"Проверка: 41 * 18 = {41 * 18}\n")
+
+# Быстрое возведение в степень (бинарное возведение в степень)
+def fast_pow(x, n):
+    res = 1
+    while n > 0:
+        if n % 2 != 0:
+            res *= x
+        n //= 2
+        x *= x
+    return res
+
+print(f"fast_pow(20, 5) = {fast_pow(20, 5)}")
+print(f"Проверка: 20 ** 5 = {20 ** 5}")
+
+
+# Задание 13
+
 
