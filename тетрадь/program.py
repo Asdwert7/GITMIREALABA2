@@ -1,3 +1,5 @@
+import math
+
 # Задание 1 
 def f(b, n, a):
     sum1 = 0
@@ -34,4 +36,11 @@ result = a(value)
 print(result)
 
 # Задание 3
-
+def b(n):
+    if n == 0:
+        return 3
+    funcy = b(n - 1)
+    return math.sin(funcy) - (1 / 16) * (funcy ** 3)
+n = 8
+result = b(n)
+print(result)
