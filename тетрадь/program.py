@@ -86,3 +86,38 @@ def minkowski(y, z, h):
     total = sum(abs(yi - zi) ** h for yi, zi in zip(y, z))
     return total ** (1 / h)
 print(minkowski(y_vector, z_vector, 5))
+
+# Задание 9
+def visualize(distance_metrics, y, z, move=1):
+    moved_z = [i + move for i in z]
+    distance_differences = []
+
+    for distance in distance_metrics:
+        distance_before_move = distance(y, z)
+        distance_after_move = distance(y, moved_z)
+        distance_difference = distance_after_move - distance_before_move
+        distance_differences.append(distance_difference)
+
+    x = range(0, len(distance_differences))
+    figure, axis = plt.subplots()
+    axis.bar(x, distance_differences)
+    axis.set_xticks(x, labels=[f'd_{i + 1}' for i in x])
+    plt.show()
+
+distance_metrics = [
+    euclidean,
+    manhattan,
+    chebyshev,
+    euclidean_squared,
+    lambda y, z: minkowski(y, z, h=5)
+]
+
+print("move = 1:")
+visualize(distance_metrics, y_vector, z_vector, move=1)
+
+print("move = 0.01:")
+visualize(distance_metrics, y_vector, z_vector, move=0.01)
+
+print("move = 1.5:")
+visualize(distance_metrics, y_vector, z_vector, move=1.5)
+
