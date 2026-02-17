@@ -81,4 +81,8 @@ def euclidean_squared(y, z):
 result_euclidean_squared = euclidean_squared(y_vector, z_vector)
 print(result_euclidean_squared)
 
-
+# Задание 8
+def minkowski(y, z, h):
+    total = sum(abs(yi - zi) ** h for yi, zi in zip(y, z))
+    return total ** (1 / h)
+print(minkowski(y_vector, z_vector, 5))
