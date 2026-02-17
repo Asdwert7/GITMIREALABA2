@@ -1,0 +1,37 @@
+# Задание 1 
+def f(b, n, a):
+    sum1 = 0
+    for j in range(1, n + 1):
+        for c in range(1, b + 1):
+            sum1 += (34 * j + 41) ** 4 - 93 * (c + 79 + c ** 3) ** 5
+    multiply = 1
+    for k in range(1, a + 1):
+        sum2 = 0
+        for c in range(1, b + 1):
+            sum2 += 22 * (c - 8) ** 5 - k ** 4
+        multiply *= sum2
+    return sum1 - multiply
+
+
+
+b = 2
+n = 2
+a = 6
+result = f(b, n, a)
+print(result)
+
+# Задание 2
+def a(x):
+    if x < 13:
+        return x ** 5
+    if 13 <= x < 87:
+        return x ** 7 - 1 - (math.floor(x) ** 3) / 54
+    if x >= 87:
+        return math.ceil(x) ** 3 
+
+value = 14
+result = a(value)
+print(result)
+
+# Задание 3
+
