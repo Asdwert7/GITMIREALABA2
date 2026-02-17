@@ -54,3 +54,31 @@ y_vector = [1, 0.5, 1]
 z_vector = [0.5, 2, 1]
 result_euclidean = euclidean(y_vector, z_vector)
 print(result_euclidean)
+
+# Задание 5
+
+def manhattan(y, z):
+    return sum(abs(yi - zi) for yi, zi in zip(y, z))
+result_manhattan = manhattan(y_vector, z_vector)
+print(result_manhattan)
+
+# Задание 6
+def chebyshev(y, z):
+    maximum = 0
+    for yi, zi in zip(y, z):
+        diff = abs(yi - zi)
+        if diff > maximum:
+            maximum = diff
+    return maximum
+result_chebyshev = chebyshev(y_vector, z_vector)
+print(result_chebyshev)
+
+# Задание 7 
+
+def euclidean_squared(y, z):
+    return sum((yi - zi) ** 2 for yi, zi in zip(y, z))
+
+result_euclidean_squared = euclidean_squared(y_vector, z_vector)
+print(result_euclidean_squared)
+
+
